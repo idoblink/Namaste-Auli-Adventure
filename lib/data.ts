@@ -39,7 +39,7 @@ export const BUSINESS_INFO = {
   websiteUrl: "https://namaste-auli-adventure.vercel.app/",
   email: "namsateauliadventuretreks@gmail.com",
   emailMailto: "mailto:namsateauliadventuretreks@gmail.com",
-  operatingHours: "Daily: 9:00 AM – 9:00 PM",
+  operatingHours: "Daily: 6:00 AM – 9:00 PM",
   phone: "+91 90683 89261",
   phoneDisplay: "+91 90683 89261",
   phoneTel: "tel:+919068389261",
