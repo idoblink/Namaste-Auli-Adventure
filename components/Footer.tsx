@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { Phone, MessageSquare, Instagram, MapPin, ArrowUp, Compass } from "lucide-react";
+import { Phone, MessageSquare, Instagram, MapPin, ArrowUp, Compass, Mail, Clock } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { BUSINESS_INFO, NAV_LINKS, EXPERIENCES, DESTINATIONS } from "@/lib/data";
 
@@ -22,7 +22,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-12 pb-16 border-b border-border">
           {/* Brand & Vision (4 cols) */}
           <div className="lg:col-span-4">
-            <Link href="#hero" className="inline-block mb-5">
+            <Link href="/#hero" className="inline-block mb-5">
               <BrandLogo />
             </Link>
 
@@ -61,6 +61,13 @@ export default function Footer() {
               >
                 <Phone className="w-4 h-4" />
               </a>
+              <a
+                href={BUSINESS_INFO.emailMailto}
+                className="w-9 h-9 rounded-full bg-bg-main border border-border flex items-center justify-center text-primary hover:text-accent-dark hover:border-accent transition-colors"
+                aria-label="Business email"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
             </div>
           </div>
 
@@ -72,12 +79,12 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs font-sans">
               {NAV_LINKS.map((link) => (
                 <li key={link.label}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-primary/80 hover:text-accent-dark transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -91,13 +98,13 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs font-sans">
               {EXPERIENCES.map((exp) => (
                 <li key={exp.id}>
-                  <a
-                    href="#experiences"
+                  <Link
+                    href="/#experiences"
                     className="text-primary/80 hover:text-accent-dark transition-colors block"
                   >
                     <span>{exp.title}</span>
                     <span className="text-[10px] text-muted block">{exp.category}</span>
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -107,9 +114,9 @@ export default function Footer() {
             </h4>
             <div className="flex flex-wrap gap-2 text-[11px] text-muted font-sans">
               {DESTINATIONS.map((d) => (
-                <a key={d.id} href="#destinations" className="hover:text-primary transition-colors underline-offset-2 hover:underline">
+                <Link key={d.id} href="/#destinations" className="hover:text-primary transition-colors underline-offset-2 hover:underline">
                   {d.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -117,7 +124,7 @@ export default function Footer() {
           {/* Contact & Base (3 cols) */}
           <div className="lg:col-span-3">
             <h4 className="text-[11px] font-sans font-semibold tracking-[0.2em] uppercase text-muted mb-4">
-              Base Location
+              Contact &amp; Hours
             </h4>
             <div className="space-y-3 text-xs font-sans text-muted">
               <p className="flex items-start gap-2">
@@ -128,32 +135,51 @@ export default function Footer() {
                 <Compass className="w-4 h-4 text-accent shrink-0" />
                 <span>Local Guide: <strong className="text-primary">{BUSINESS_INFO.guide}</strong></span>
               </p>
-              <p className="pt-2">
+              <p className="flex items-center gap-2">
+                <Clock className="w-4 h-4 text-accent shrink-0" />
+                <span className="text-primary/90">{BUSINESS_INFO.operatingHours}</span>
+              </p>
+              <div className="pt-1 space-y-1">
                 <a
                   href={BUSINESS_INFO.phoneTel}
                   className="font-sans font-medium text-primary hover:text-accent-dark text-sm block"
                 >
                   {BUSINESS_INFO.phoneDisplay}
                 </a>
-                <span className="text-[10px] text-muted block mt-0.5">Call &amp; WhatsApp direct line</span>
-              </p>
+                <a
+                  href={BUSINESS_INFO.emailMailto}
+                  className="font-sans text-primary/85 hover:text-accent-dark text-xs block break-all"
+                >
+                  {BUSINESS_INFO.email}
+                </a>
+                <span className="text-[10px] text-muted block pt-0.5">Call, WhatsApp &amp; direct email</span>
+              </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar: Copyright & Back to top */}
+        {/* Bottom Bar: Copyright, Policies & Back to top */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-sans text-muted">
           <div>
             <p>© 2026 Namaste Auli Adventure. All rights reserved.</p>
             <p className="text-[10px] text-muted/80 mt-0.5">
               Authentic Himalayan tourism and outdoor guidance in Auli &amp; Joshimath.
             </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 mt-2 text-[11px]">
+              <Link href="/privacy-policy" className="text-primary/80 hover:text-accent-dark underline-offset-4 hover:underline transition-colors">
+                Privacy Policy
+              </Link>
+              <span className="text-border-dark">·</span>
+              <Link href="/terms" className="text-primary/80 hover:text-accent-dark underline-offset-4 hover:underline transition-colors">
+                Terms &amp; Cancellation Policy
+              </Link>
+            </div>
           </div>
 
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-bg-main border border-border text-primary hover:bg-[#E5E4DC] text-xs font-sans transition-colors"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-bg-main border border-border text-primary hover:bg-[#E5E4DC] text-xs font-sans transition-colors shrink-0"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5 text-accent" />

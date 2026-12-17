@@ -103,7 +103,7 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white backdrop-blur-md border border-white/30 font-sans font-medium text-sm tracking-wider uppercase transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0"
             >
               <MessageSquare className="w-4 h-4 text-highlight" />
-              <span>Talk to Shailesh (+91 9068389261)</span>
+              <span>Talk to Shailesh ({BUSINESS_INFO.phoneDisplay})</span>
             </a>
           </motion.div>
         </div>

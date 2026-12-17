@@ -36,7 +36,11 @@ export const BUSINESS_INFO = {
   tagline: "Local Guidance · Himalayan Adventures · Authentic Experiences",
   guide: "Shailesh Panwar",
   location: "Auli, Joshimath, Chamoli, Uttarakhand, India",
-  phone: "+91 9068389261",
+  websiteUrl: "https://namaste-auli-adventure.vercel.app/",
+  email: "namsateauliadventuretreks@gmail.com",
+  emailMailto: "mailto:namsateauliadventuretreks@gmail.com",
+  operatingHours: "Daily: 9:00 AM – 9:00 PM",
+  phone: "+91 90683 89261",
   phoneDisplay: "+91 90683 89261",
   phoneTel: "tel:+919068389261",
   whatsappNumber: "919068389261",
@@ -50,13 +54,13 @@ export const BUSINESS_INFO = {
 };
 
 export const NAV_LINKS = [
-  { label: "Home", href: "#hero" },
-  { label: "Services & Treks", href: "#services" },
-  { label: "Experiences", href: "#experiences" },
-  { label: "Destinations", href: "#destinations" },
-  { label: "Gallery", href: "#gallery" },
-  { label: "About Us", href: "#about" },
-  { label: "Contact", href: "#contact" },
+  { label: "Home", href: "/#hero" },
+  { label: "Services & Treks", href: "/#services" },
+  { label: "Experiences", href: "/#experiences" },
+  { label: "Destinations", href: "/#destinations" },
+  { label: "Gallery", href: "/#gallery" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact", href: "/#contact" },
 ];
 
 // Verified services and treks from official listing with verified pricing

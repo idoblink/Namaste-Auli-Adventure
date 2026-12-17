@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Phone, MessageSquare, MapPin, Send, CheckCircle2, User, Calendar, Users, Mountain, AlertCircle } from "lucide-react";
+import { Phone, MessageSquare, MapPin, Send, CheckCircle2, User, Mail, Clock, Mountain, AlertCircle } from "lucide-react";
 import { BUSINESS_INFO, TREK_SERVICES } from "@/lib/data";
 
 interface FormData {
@@ -64,7 +64,7 @@ export default function ContactSection() {
       formData.travelers ? `*Group Size:* ${formData.travelers}` : null,
       formData.message.trim() ? `*Notes:* ${formData.message.trim()}` : null,
       ``,
-      `_Sent via namasteauliadventure.com_`,
+      `_Sent via namaste-auli-adventure.vercel.app_`,
     ].filter(Boolean);
 
     const encodedText = encodeURIComponent(textLines.join("\n"));
@@ -148,6 +148,35 @@ export default function ContactSection() {
                       {BUSINESS_INFO.phoneDisplay}
                     </a>
                     <p className="text-xs text-muted mt-0.5">Available for direct calls &amp; inquiries</p>
+                  </div>
+                </div>
+
+                {/* Email */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center text-accent-dark shrink-0">
+                    <Mail className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[10px] tracking-wider uppercase text-muted block font-medium">Business Email</span>
+                    <a
+                      href={BUSINESS_INFO.emailMailto}
+                      className="font-medium text-primary text-sm hover:text-accent-dark transition-colors break-all"
+                    >
+                      {BUSINESS_INFO.email}
+                    </a>
+                    <p className="text-xs text-muted mt-0.5">Direct email for trek &amp; itinerary inquiries</p>
+                  </div>
+                </div>
+
+                {/* Operating Hours */}
+                <div className="flex items-start gap-3.5">
+                  <div className="w-9 h-9 rounded-full bg-accent/15 flex items-center justify-center text-accent-dark shrink-0">
+                    <Clock className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-[10px] tracking-wider uppercase text-muted block font-medium">Operating Hours</span>
+                    <span className="font-medium text-primary text-sm">{BUSINESS_INFO.operatingHours}</span>
+                    <p className="text-xs text-muted mt-0.5">Open Monday to Sunday (IST)</p>
                   </div>
                 </div>
 

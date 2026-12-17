@@ -19,19 +19,19 @@ export const metadata: Metadata = {
   authors: [{ name: "Namaste Auli Adventure" }],
   creator: "Shailesh Panwar",
   publisher: "Namaste Auli Adventure",
-  metadataBase: new URL("https://namasteauliadventure.com"),
+  metadataBase: new URL("https://namaste-auli-adventure.vercel.app"),
   alternates: {
-    canonical: "/",
+    canonical: "https://namaste-auli-adventure.vercel.app/",
   },
   openGraph: {
     title: "Namaste Auli Adventure | Trekking, Skiing & Local Guide in Auli",
     description:
       "Explore Auli, Uttarakhand with Namaste Auli Adventure. Discover guided trekking, skiing experiences, local sightseeing, and Himalayan adventures with Shailesh Panwar.",
-    url: "https://namasteauliadventure.com",
+    url: "https://namaste-auli-adventure.vercel.app/",
     siteName: "Namaste Auli Adventure",
     images: [
       {
-        url: "/images/nanda-devi-sunset.webp",
+        url: "https://namaste-auli-adventure.vercel.app/images/nanda-devi-sunset.webp",
         width: 1200,
         height: 630,
         alt: "Nanda Devi peak at sunset - Namaste Auli Adventure",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
     title: "Namaste Auli Adventure | Trekking, Skiing & Local Guide in Auli",
     description:
       "Explore Auli, Uttarakhand with Namaste Auli Adventure. Discover guided trekking, skiing experiences, local sightseeing, and Himalayan adventures with Shailesh Panwar.",
-    images: ["/images/nanda-devi-sunset.webp"],
+    images: ["https://namaste-auli-adventure.vercel.app/images/nanda-devi-sunset.webp"],
   },
   icons: {
     icon: "/favicon.ico",
@@ -61,15 +61,32 @@ export default function RootLayout({
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
     name: "Namaste Auli Adventure",
-    image: "https://namasteauliadventure.com/images/nanda-devi-sunset.webp",
+    image: "https://namaste-auli-adventure.vercel.app/images/nanda-devi-sunset.webp",
     telephone: "+919068389261",
-    url: "https://namasteauliadventure.com",
+    email: "namsateauliadventuretreks@gmail.com",
+    url: "https://namaste-auli-adventure.vercel.app/",
     address: {
       "@type": "PostalAddress",
       addressLocality: "Auli, Joshimath",
       addressRegion: "Chamoli, Uttarakhand",
       addressCountry: "IN",
     },
+    openingHoursSpecification: [
+      {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday",
+        ],
+        opens: "09:00",
+        closes: "21:00",
+      },
+    ],
     founder: {
       "@type": "Person",
       name: "Shailesh Panwar",
